@@ -4,5 +4,5 @@
  * ※ API 키는 절대 이 파일에 넣지 마세요 (공개 사이트라 누구나 볼 수 있습니다). 키는 Worker의 비밀 변수에만 저장합니다.
  */
 window.SV_CONFIG = {
-  chatEndpoint: ''
+  chatEndpoint: 'https://dainedu-chat.buyeon-hwang.workers.dev'
 };
