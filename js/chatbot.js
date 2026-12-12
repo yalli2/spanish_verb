@@ -210,7 +210,7 @@
   async function answerAI(q) {
     const ctx = window.CHAPTER ? (() => { const s = new URLSearchParams(location.search).get('s'); const sec = window.CHAPTER.sections.find(x => x.id === s) || window.CHAPTER.sections[0]; return `Chapter ${window.CHAPTER.ch} ${window.CHAPTER.ko} / 섹션 ${sec.id} ${sec.ko} (${sec.en})`; })() : '메인 페이지';
     history.push({ role: 'user', content: q.slice(0, 800) });
-    const res = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10), context: ctx }) });
+    const res = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: 'spanish_verb', cat: 'es', lang: 'es', name: 'Verbos 360', messages: history.slice(-10), context: ctx }) });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     const reply = (data.reply || '').trim();
